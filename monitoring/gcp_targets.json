@@ -1,0 +1,21 @@
+[
+  {
+    "targets": [
+      "34.132.214.183:9100"
+    ],
+    "labels": {
+      "job": "gcp-vms",
+      "environment": "gcp"
+    }
+  },
+  {
+    "targets": [
+      "34.132.214.183:5000"
+    ],
+    "labels": {
+      "job": "gcp-flask-app",
+      "environment": "gcp",
+      "app": "sample-app"
+    }
+  }
+]

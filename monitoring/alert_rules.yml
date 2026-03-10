@@ -1,0 +1,31 @@
+# Prometheus alerting rules — fires when CPU or memory exceeds 75% for 2 minutes.
+
+groups:
+  - name: resource_alerts
+    rules:
+      - alert: HighCpuUsage
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100) > 75
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "CPU usage above 75% on {{ $labels.instance }}"
+          description: "CPU has been above 75% for more than 2 minutes."
+
+      - alert: HighMemoryUsage
+        expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100 > 75
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Memory usage above 75% on {{ $labels.instance }}"
+          description: "Memory has been above 75% for more than 2 minutes."
+
+      - alert: HighDiskUsage
+        expr: (1 - node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) * 100 > 75
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Disk usage above 75% on {{ $labels.instance }}"
+          description: "Root filesystem usage has been above 75% for 5 minutes."

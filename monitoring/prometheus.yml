@@ -1,0 +1,29 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - "alert_rules.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+scrape_configs:
+  # ── Local monitoring node ────────────────────────────────────────────────
+  - job_name: "local-node-exporter"
+    static_configs:
+      - targets: ["node-exporter:9100"]
+        labels:
+          instance: "local-vm"
+          environment: "local"
+
+  # ── GCP VMs Node Exporter — dynamically updated by update_targets.py ─────
+  # update_targets.py writes gcp_node_targets.json (port 9100 only) every 20s.
+  # Prometheus picks up changes with no restart needed.
+  - job_name: "gcp-vms"
+    file_sd_configs:
+      - files:
+          - "/etc/prometheus/gcp_node_targets.json"
+        refresh_interval: 30s
