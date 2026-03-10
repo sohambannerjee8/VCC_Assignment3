@@ -3,10 +3,13 @@
 ## Local VM Resource Monitoring with Auto-Scaling to GCP
 
 **Submitted by:** Soham Banerjee
+
 **Roll Number:** M25AI2080
+
 **Course:** CSL7510 — Virtualization and Cloud Computing
 
 **GitHub Repository:** [https://github.com/sohambannerjee8/VCC_Assignment3](https://github.com/sohambannerjee8/VCC_Assignment3)
+
 **Demo Video:** [https://drive.google.com/file/d/1WREaKpmhv1JKLImhZ0WxXyp803tetTOH/view?usp=sharing](https://drive.google.com/file/d/1WREaKpmhv1JKLImhZ0WxXyp803tetTOH/view?usp=sharing)
 
 ---
@@ -529,8 +532,6 @@ This project demonstrates a functional **hybrid cloud bursting** architecture:
 3. **Dynamic target discovery** via `update_targets.py` ensures Prometheus always scrapes the correct GCP VM IPs as they change during scaling
 4. **Cloud-native auto-scaling** via GCP Managed Instance Group — GCP's own autoscaler responds to CPU > 75% on cloud VMs, scaling 1 → 5 VMs automatically with no local intervention
 5. **Sample application** deployed on GCP VMs with built-in stress endpoints allows controlled, reproducible demonstration of auto-scaling
-
-The implementation follows real-world patterns used in hybrid cloud deployments while remaining simple enough for educational demonstration.
 
 ---
 
