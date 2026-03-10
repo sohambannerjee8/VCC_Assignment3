@@ -2,8 +2,12 @@
 
 ## Local VM Resource Monitoring with Auto-Scaling to GCP
 
+**Submitted by:** Soham Banerjee
 **Roll Number:** M25AI2080
 **Course:** CSL7510 — Virtualization and Cloud Computing
+
+**GitHub Repository:** [https://github.com/sohambannerjee8/VCC_Assignment3](https://github.com/sohambannerjee8/VCC_Assignment3)
+**Demo Video:** [https://drive.google.com/file/d/1WREaKpmhv1JKLImhZ0WxXyp803tetTOH/view?usp=sharing](https://drive.google.com/file/d/1WREaKpmhv1JKLImhZ0WxXyp803tetTOH/view?usp=sharing)
 
 ---
 
